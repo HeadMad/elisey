@@ -29,7 +29,7 @@ src/lib/data/media.json     →  js/mediaSeed    →  state/mediaState
 | Вехи      | `data/career.json#milestones` | `career.milestones` | id, code, year, title, summary                            |
 | Клубы     | `data/career.json#clubs`    | `career.clubs`       | id, club, city, from, to \| null, number                    |
 | Матчи     | `data/schedule.json#matches` | `schedule.matches`  | id, tournament, date, time, opponent, city, sets[][]        |
-| Галерея   | `data/media.json#gallery`   | `media.gallery`      | id, caption, tone, duration, likes, src                     |
+| Галерея   | `data/media.json#gallery`   | `media.gallery`      | id, caption, tone, duration, likes, src, type, poster        |
 | Лайки     | —                           | `media.liked`        | string[] id кадров                                          |
 | Тема      | —                           | `theme`              | `light` \| `dark`                                           |
 | Сессия админки | —                      | `admin.session` (namespace `elisey-admin`) | token, owner, repo, branch, user      |
@@ -39,6 +39,10 @@ src/lib/data/media.json     →  js/mediaSeed    →  state/mediaState
 
 Поле `photo` в профиле и `src` в кадре галереи — путь вида `/media/file.webp`. Пустая строка
 означает заглушку (силуэт или тонированный прямоугольник).
+
+Кадр галереи после нормализации в CI получает поля `type` (`image` \| `video`), `poster` (путь к
+постеру WebP) и `duration` (`0:42`). `type: "video"` переключает плитку на `<video>`; для картинок
+`poster` пустой, `duration` используется как бейдж на плитке.
 
 ## Схема хранения и версия
 
