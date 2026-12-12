@@ -9,6 +9,8 @@
     { "name": "initials", "type": "string", "required": false, "defaultValue": "''" },
     { "name": "caption", "type": "string", "required": false, "defaultValue": "''" },
     { "name": "tone", "type": "'rose'|'night'|'sand'|'stone'", "required": false, "defaultValue": "'rose'" },
-    { "name": "ratio", "type": "'tall'|'square'|'wide'", "required": false, "defaultValue": "'tall'" }
+    { "name": "ratio", "type": "'tall'|'square'|'wide'", "required": false, "defaultValue": "'tall'" },
+    { "name": "src", "type": "string", "required": false, "defaultValue": "''", "description": "Путь к фото вида /media/file.webp; пусто — заглушка с силуэтом" },
+    { "name": "alt", "type": "string", "required": false, "defaultValue": "''" }
   ]
 }

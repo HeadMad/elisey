@@ -13,7 +13,9 @@
 		disabled = false,
 		min = undefined,
 		max = undefined,
-		rows = 3
+		rows = 3,
+		monospace = false,
+		oninput = undefined
 	} = $props();
 
 	const fieldId = createId('field');
@@ -26,9 +28,11 @@
 		<textarea
 			id={fieldId}
 			class="field__control"
+			class:field__control--mono={monospace}
 			{placeholder}
 			{disabled}
 			{rows}
+			{oninput}
 			bind:value
 		></textarea>
 	{:else}
@@ -40,6 +44,7 @@
 			{disabled}
 			{min}
 			{max}
+			{oninput}
 			bind:value
 		/>
 	{/if}
@@ -76,6 +81,13 @@
 		font-size: var(--fs-base);
 		transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
 		resize: vertical;
+	}
+
+	.field__control--mono {
+		font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+		font-size: var(--fs-sm);
+		line-height: 1.55;
+		tab-size: 2;
 	}
 
 	.field__control:focus {

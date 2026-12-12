@@ -1,0 +1,11 @@
+{
+  "name": "UiSpinner",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Индикатор занятости с подписью для длинных операций",
+  "imports": [],
+  "props": [
+    { "name": "label", "type": "string", "required": false, "defaultValue": "'Загрузка'" },
+    { "name": "size", "type": "'sm'|'md'|'lg'", "required": false, "defaultValue": "'md'" }
+  ]
+}

@@ -1,10 +1,19 @@
 <!-- Кадр галереи: тонированная подложка, подпись, длительность и активное состояние -->
 <script>
-	let { caption = '', tone = 'rose', badge = '', active = false, onclick = undefined } = $props();
+	import { base } from '$app/paths';
+	import { assetUrl } from '$lib/js/assetUrl/index.js';
+
+	let { caption = '', tone = 'rose', badge = '', active = false, onclick = undefined, src = '', alt = '' } = $props();
+
+	const imageUrl = $derived(assetUrl(base, src));
 </script>
 
 <button type="button" class="tile tile--{tone}" class:tile--active={active} {onclick}>
-	<span class="tile__glow" aria-hidden="true"></span>
+	{#if imageUrl}
+		<img class="tile__image" src={imageUrl} alt={alt || caption} loading="lazy" decoding="async" />
+	{:else}
+		<span class="tile__glow" aria-hidden="true"></span>
+	{/if}
 	<span class="tile__play" aria-hidden="true"></span>
 	<span class="tile__caption">{caption}</span>
 	{#if badge}<span class="tile__badge">{badge}</span>{/if}
@@ -56,6 +65,15 @@
 
 	.tile--stone .tile__glow {
 		background: linear-gradient(200deg, var(--c-muted) 0%, var(--c-line) 100%);
+	}
+
+	.tile__image {
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
 	}
 
 	.tile__play {

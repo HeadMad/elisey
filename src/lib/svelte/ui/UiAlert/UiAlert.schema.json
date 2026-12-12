@@ -1,0 +1,12 @@
+{
+  "name": "UiAlert",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Блок сообщения с тоном: ошибка, успех, подсказка",
+  "imports": [],
+  "props": [
+    { "name": "tone", "type": "'info'|'ok'|'warn'|'danger'", "required": false, "defaultValue": "'info'" },
+    { "name": "title", "type": "string", "required": false, "defaultValue": "''" },
+    { "name": "children", "type": "snippet", "required": false }
+  ]
+}

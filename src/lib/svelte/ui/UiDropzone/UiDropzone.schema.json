@@ -1,0 +1,15 @@
+{
+  "name": "UiDropzone",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Зона выбора файлов: клик или перетаскивание, мультивыбор и ограничение по типам",
+  "imports": ["src/lib/js/uniqueId"],
+  "props": [
+    { "name": "label", "type": "string", "required": false, "defaultValue": "'Перетащите файлы или выберите на устройстве'" },
+    { "name": "hint", "type": "string", "required": false, "defaultValue": "''" },
+    { "name": "accept", "type": "string", "required": false, "defaultValue": "'image/*'" },
+    { "name": "multiple", "type": "boolean", "required": false, "defaultValue": true },
+    { "name": "disabled", "type": "boolean", "required": false, "defaultValue": false },
+    { "name": "onfiles", "type": "function|null", "required": false, "description": "Получает File[] при выборе или сбросе" }
+  ]
+}
