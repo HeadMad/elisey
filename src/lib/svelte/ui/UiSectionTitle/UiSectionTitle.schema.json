@@ -1,0 +1,13 @@
+{
+  "name": "UiSectionTitle",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Заголовок секции с надзаголовком, линией и выравниванием",
+  "imports": [],
+  "props": [
+    { "name": "eyebrow", "type": "string", "required": false, "defaultValue": "''" },
+    { "name": "title", "type": "string", "required": true },
+    { "name": "align", "type": "'left'|'right'", "required": false, "defaultValue": "'right'" },
+    { "name": "rule", "type": "boolean", "required": false, "defaultValue": true }
+  ]
+}

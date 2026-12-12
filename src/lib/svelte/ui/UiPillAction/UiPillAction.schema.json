@@ -1,0 +1,14 @@
+{
+  "name": "UiPillAction",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Пилюля-действие со стрелкой: ссылка или кнопка с активным состоянием",
+  "imports": [],
+  "props": [
+    { "name": "label", "type": "string", "required": true },
+    { "name": "href", "type": "string", "required": false, "defaultValue": "''" },
+    { "name": "active", "type": "boolean", "required": false, "defaultValue": false },
+    { "name": "arrow", "type": "boolean", "required": false, "defaultValue": true },
+    { "name": "onclick", "type": "function|null", "required": false }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "UiModal",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Модальное окно на нативном dialog с закрытием по Esc и клику подложки",
+  "imports": [],
+  "props": [
+    { "name": "open", "type": "boolean", "required": false, "defaultValue": false, "isBindable": true },
+    { "name": "title", "type": "string", "required": false, "defaultValue": "''" },
+    { "name": "onclose", "type": "function|null", "required": false },
+    { "name": "children", "type": "snippet", "required": false }
+  ]
+}

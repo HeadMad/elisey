@@ -1,0 +1,13 @@
+{
+  "name": "UiCard",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Поверхность-контейнер с настраиваемыми отступом и фоном",
+  "imports": [],
+  "props": [
+    { "name": "padding", "type": "'none'|'sm'|'md'|'lg'", "required": false, "defaultValue": "'md'" },
+    { "name": "tone", "type": "'surface'|'alt'|'outline'", "required": false, "defaultValue": "'surface'" },
+    { "name": "elevated", "type": "boolean", "required": false, "defaultValue": false },
+    { "name": "children", "type": "snippet", "required": false }
+  ]
+}

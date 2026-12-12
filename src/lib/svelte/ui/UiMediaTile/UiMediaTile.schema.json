@@ -1,0 +1,14 @@
+{
+  "name": "UiMediaTile",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Кадр галереи: тонированная подложка, подпись, длительность и активное состояние",
+  "imports": [],
+  "props": [
+    { "name": "caption", "type": "string", "required": false, "defaultValue": "''" },
+    { "name": "tone", "type": "'rose'|'night'|'sand'|'stone'", "required": false, "defaultValue": "'rose'" },
+    { "name": "badge", "type": "string", "required": false, "defaultValue": "''" },
+    { "name": "active", "type": "boolean", "required": false, "defaultValue": false },
+    { "name": "onclick", "type": "function|null", "required": false }
+  ]
+}

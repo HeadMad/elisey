@@ -1,0 +1,12 @@
+{
+  "name": "UiProgressBar",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Шкала прогресса 0..1 с подписью слева и значением справа",
+  "imports": [],
+  "props": [
+    { "name": "value", "type": "number", "required": false, "defaultValue": 0 },
+    { "name": "label", "type": "string", "required": false, "defaultValue": "''" },
+    { "name": "caption", "type": "string", "required": false, "defaultValue": "''" }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "UiButton",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Кнопка действия с вариантами оформления и размером",
+  "imports": [],
+  "props": [
+    { "name": "variant", "type": "'solid'|'accent'|'ghost'|'quiet'|'danger'", "required": false, "defaultValue": "'solid'" },
+    { "name": "size", "type": "'sm'|'md'|'lg'", "required": false, "defaultValue": "'md'" },
+    { "name": "type", "type": "'button'|'submit'|'reset'", "required": false, "defaultValue": "'button'" },
+    { "name": "disabled", "type": "boolean", "required": false, "defaultValue": false },
+    { "name": "fullWidth", "type": "boolean", "required": false, "defaultValue": false },
+    { "name": "onclick", "type": "function|null", "required": false },
+    { "name": "children", "type": "snippet", "required": false }
+  ]
+}

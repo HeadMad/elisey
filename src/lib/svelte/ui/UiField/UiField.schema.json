@@ -1,0 +1,20 @@
+{
+  "name": "UiField",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Поле формы: подпись, подсказка, ошибка и bindable-значение, поддерживает многострочный ввод",
+  "imports": ["src/lib/js/uniqueId"],
+  "props": [
+    { "name": "label", "type": "string", "required": false, "defaultValue": "''" },
+    { "name": "value", "type": "string|number", "required": false, "defaultValue": "''", "isBindable": true },
+    { "name": "placeholder", "type": "string", "required": false, "defaultValue": "''" },
+    { "name": "type", "type": "'text'|'number'|'email'|'url'", "required": false, "defaultValue": "'text'" },
+    { "name": "multiline", "type": "boolean", "required": false, "defaultValue": false },
+    { "name": "rows", "type": "number", "required": false, "defaultValue": 3 },
+    { "name": "hint", "type": "string", "required": false, "defaultValue": "''" },
+    { "name": "error", "type": "string", "required": false, "defaultValue": "''" },
+    { "name": "disabled", "type": "boolean", "required": false, "defaultValue": false },
+    { "name": "min", "type": "number|undefined", "required": false },
+    { "name": "max", "type": "number|undefined", "required": false }
+  ]
+}

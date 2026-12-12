@@ -1,0 +1,13 @@
+{
+  "name": "UiStatTile",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Плитка числового показателя с подписью и единицей измерения",
+  "imports": [],
+  "props": [
+    { "name": "value", "type": "string|number", "required": true },
+    { "name": "unit", "type": "string", "required": false, "defaultValue": "''" },
+    { "name": "label", "type": "string", "required": false, "defaultValue": "''" },
+    { "name": "tone", "type": "'neutral'|'accent'|'bare'", "required": false, "defaultValue": "'neutral'" }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "UiPortrait",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Портрет игрока: стилизованная заглушка с номером и пропорциями кадра",
+  "imports": [],
+  "props": [
+    { "name": "number", "type": "string|number", "required": false, "defaultValue": "''" },
+    { "name": "initials", "type": "string", "required": false, "defaultValue": "''" },
+    { "name": "caption", "type": "string", "required": false, "defaultValue": "''" },
+    { "name": "tone", "type": "'rose'|'night'|'sand'|'stone'", "required": false, "defaultValue": "'rose'" },
+    { "name": "ratio", "type": "'tall'|'square'|'wide'", "required": false, "defaultValue": "'tall'" }
+  ]
+}

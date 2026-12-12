@@ -1,0 +1,12 @@
+{
+  "name": "UiBadge",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Компактная метка-ярлык для тегов и статусов",
+  "imports": [],
+  "props": [
+    { "name": "tone", "type": "'neutral'|'accent'|'ok'|'idle'", "required": false, "defaultValue": "'neutral'" },
+    { "name": "uppercase", "type": "boolean", "required": false, "defaultValue": true },
+    { "name": "children", "type": "snippet", "required": false }
+  ]
+}

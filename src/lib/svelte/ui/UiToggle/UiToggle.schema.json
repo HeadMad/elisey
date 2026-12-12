@@ -1,0 +1,13 @@
+{
+  "name": "UiToggle",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Переключатель с ролью switch для бинарных настроек интерфейса",
+  "imports": [],
+  "props": [
+    { "name": "checked", "type": "boolean", "required": false, "defaultValue": false, "isBindable": true },
+    { "name": "label", "type": "string", "required": false, "defaultValue": "''" },
+    { "name": "hint", "type": "string", "required": false, "defaultValue": "''" },
+    { "name": "onchange", "type": "function|null", "required": false, "description": "Вызывается с новым значением после переключения" }
+  ]
+}
