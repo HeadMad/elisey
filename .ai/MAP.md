@@ -47,7 +47,7 @@
 - `UiToggle/` (`UiToggle.svelte`) — Переключатель с ролью switch для бинарных настроек интерфейса
 
 ## src/lib/svelte/features/
-- `FeatureAdminLogin/` (`FeatureAdminLogin.svelte`) — Вход в админку: PAT, репозиторий и ветка с проверкой токена перед сохранением
+- `FeatureAdminLogin/` (`FeatureAdminLogin.svelte`) — Вход в админку: поле секретного кода, свитчер запоминания и кнопка входа
 - `FeatureAdminPublish/` (`FeatureAdminPublish.svelte`) — Публикация: список изменений, коммит одним заходом и статус запущенного деплоя
 - `FeatureCareerTimeline/` (`FeatureCareerTimeline.svelte`) — Лента вех карьеры: раскрытие описания, добавление и удаление записей
 - `FeatureClubHistory/` (`FeatureClubHistory.svelte`) — Таблица клубной истории с сортировкой по периоду и номером в команде
