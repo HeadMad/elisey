@@ -3,21 +3,90 @@
 	import { base } from '$app/paths';
 	import { assetUrl } from '$lib/js/assetUrl/index.js';
 
-	let { caption = '', tone = 'rose', badge = '', active = false, onclick = undefined, src = '', alt = '' } = $props();
+	let {
+		caption = '',
+		tone = 'rose',
+		badge = '',
+		active = false,
+		onclick = undefined,
+		src = '',
+		alt = '',
+		type = 'image',
+		poster = ''
+	} = $props();
 
-	const imageUrl = $derived(assetUrl(base, src));
+	const mediaUrl = $derived(assetUrl(base, src));
+	const posterUrl = $derived(assetUrl(base, poster));
+	const isVideo = $derived(type === 'video');
+
+	let videoEl = $state(null);
+	let playing = $state(false);
+
+	function togglePlay(event) {
+		event.stopPropagation();
+		if (!videoEl) return;
+		if (videoEl.paused) {
+			videoEl.play();
+			playing = true;
+		} else {
+			videoEl.pause();
+			playing = false;
+		}
+	}
+
+	function handleKeydown(event) {
+		if (event.key === 'Enter' || event.key === ' ') {
+			event.preventDefault();
+			onclick?.(event);
+		}
+	}
 </script>
 
-<button type="button" class="tile tile--{tone}" class:tile--active={active} {onclick}>
-	{#if imageUrl}
-		<img class="tile__image" src={imageUrl} alt={alt || caption} loading="lazy" decoding="async" />
+<div
+	class="tile tile--{tone}"
+	class:tile--active={active}
+	role="button"
+	tabindex="0"
+	aria-label={caption || 'Кадр галереи'}
+	onclick={onclick}
+	onkeydown={handleKeydown}
+>
+	{#if mediaUrl && isVideo}
+		<video
+			bind:this={videoEl}
+			class="tile__image"
+			src={mediaUrl}
+			poster={posterUrl || undefined}
+			muted
+			loop
+			playsinline
+			preload="metadata"
+			aria-label={alt || caption}
+			onended={() => (playing = false)}
+		></video>
+	{:else if mediaUrl}
+		<img class="tile__image" src={mediaUrl} alt={alt || caption} loading="lazy" decoding="async" />
 	{:else}
 		<span class="tile__glow" aria-hidden="true"></span>
 	{/if}
-	<span class="tile__play" aria-hidden="true"></span>
+
+	{#if isVideo && mediaUrl}
+		<button
+			type="button"
+			class="tile__play tile__play--button"
+			class:tile__play--on={playing}
+			aria-label={playing ? 'Пауза' : 'Смотреть видео'}
+			onclick={togglePlay}
+		>
+			<span class="tile__play-glyph" aria-hidden="true">{playing ? '❚❚' : '▶'}</span>
+		</button>
+	{:else}
+		<span class="tile__play" aria-hidden="true"></span>
+	{/if}
+
 	<span class="tile__caption">{caption}</span>
 	{#if badge}<span class="tile__badge">{badge}</span>{/if}
-</button>
+</div>
 
 <style>
 	.tile {
@@ -74,6 +143,33 @@
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
+	}
+
+	.tile__play--button {
+		position: relative;
+		z-index: 2;
+		padding: 0;
+		border: none;
+		cursor: pointer;
+		transition: background var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+	}
+
+	.tile__play--button:hover {
+		transform: scale(1.04);
+	}
+
+	.tile__play--on {
+		background: var(--c-accent);
+	}
+
+	.tile__play-glyph {
+		font-size: var(--fs-xs);
+		line-height: 1;
+		color: var(--c-ink);
+	}
+
+	.tile__play--on .tile__play-glyph {
+		color: var(--c-on-accent);
 	}
 
 	.tile__play {

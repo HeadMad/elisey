@@ -16,6 +16,8 @@
 					badge={item.duration}
 					active={isLiked}
 					src={item.src ?? ''}
+					type={item.type ?? 'image'}
+					poster={item.poster ?? ''}
 					onclick={() => mediaState.toggleLike(item.id)}
 				/>
 				<div class="gallery__meta">

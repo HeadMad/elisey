@@ -2,7 +2,7 @@
   "name": "UiMediaTile",
   "type": "component",
   "svelteVersion": 5,
-  "description": "Кадр галереи: тонированная подложка, подпись, длительность и активное состояние",
+  "description": "Кадр галереи: картинка или видео с постером и кнопкой воспроизведения",
   "imports": [],
   "props": [
     { "name": "caption", "type": "string", "required": false, "defaultValue": "''" },
@@ -11,6 +11,8 @@
     { "name": "active", "type": "boolean", "required": false, "defaultValue": false },
     { "name": "onclick", "type": "function|null", "required": false },
     { "name": "src", "type": "string", "required": false, "defaultValue": "''", "description": "Путь к файлу вида /media/file.webp; пусто — тонированная заглушка" },
-    { "name": "alt", "type": "string", "required": false, "defaultValue": "''" }
+    { "name": "alt", "type": "string", "required": false, "defaultValue": "''" },
+    { "name": "type", "type": "'image'|'video'", "required": false, "defaultValue": "'image'" },
+    { "name": "poster", "type": "string", "required": false, "defaultValue": "''", "description": "Постер видео; пусто — первый кадр браузером" }
   ]
 }

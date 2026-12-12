@@ -1,7 +1,7 @@
 <!-- Загрузка медиа: очередь, подписи, HEIC-предупреждение и добавление кадров в media.json -->
 <script>
 	import { appendToGallery } from '$lib/js/mediaCatalog/index.js';
-	import { humanSize, MAX_UPLOAD_BYTES } from '$lib/js/mediaKind/index.js';
+	import { humanSize, MAX_IMAGE_BYTES, MAX_VIDEO_BYTES } from '$lib/js/mediaKind/index.js';
 	import { adminDataState } from '$lib/svelte/state/adminDataState/index.js';
 	import { adminMediaState } from '$lib/svelte/state/adminMediaState/index.js';
 	import UiAlert from '$lib/svelte/ui/UiAlert/index.js';
@@ -44,8 +44,8 @@
 <section class="uploader">
 	<UiDropzone
 		label="Перетащите фото или видео"
-		hint={`JPG, PNG, WebP, AVIF, HEIC/HEIF, MP4, WebM · до ${humanSize(MAX_UPLOAD_BYTES)} на файл`}
-		accept="image/*,video/mp4,video/webm,.heic,.heif"
+		hint={`Фото: JPG, PNG, WebP, AVIF, HEIC/HEIF до ${humanSize(MAX_IMAGE_BYTES)}. Видео: MOV, MP4, M4V, WebM до ${humanSize(MAX_VIDEO_BYTES)}.`}
+		accept="image/*,video/*,.heic,.heif,.mov,.m4v"
 		onfiles={handleFiles}
 	/>
 
@@ -95,7 +95,14 @@
 		<UiAlert tone="warn" title="HEIC будет пережат при деплое">
 			Файлы {attached.filter((item) => item.isHeic).length} шт. уже попали в каталог как есть:
 			GitHub Actions сконвертирует их в WebP, обновит ссылки в media.json и закоммитит результат.
-			До этого момента браузеры без поддержки HEIC покажут заглушку.
+		</UiAlert>
+	{/if}
+
+	{#if attached.some((item) => item.kind === 'video' && /\.(mov|m4v)$/i.test(item.name))}
+		<UiAlert tone="warn" title="Видео будет перекодировано при деплое">
+			MOV/M4V с телефона обычно содержат HEVC, который не играет в Chrome и Firefox.
+			GitHub Actions пережмёт их в H.264 MP4, снимет постер WebP, подставит длительность
+			и обновит media.json.
 		</UiAlert>
 	{/if}
 

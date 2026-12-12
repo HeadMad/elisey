@@ -32,7 +32,19 @@
 			{#each items as item (item.id)}
 				<li class="library__item">
 					<div class="library__preview">
-						{#if item.src}
+						{#if item.src && item.type === 'video'}
+							<video
+								class="library__video"
+								src={assetUrl(base, item.src)}
+								poster={item.poster ? assetUrl(base, item.poster) : undefined}
+								muted
+								loop
+								playsinline
+								controls
+								preload="metadata"
+								aria-label={item.caption}
+							></video>
+						{:else if item.src}
 							<img src={assetUrl(base, item.src)} alt={item.caption} loading="lazy" decoding="async" />
 						{:else}
 							<span class="library__placeholder" aria-hidden="true"></span>
@@ -43,7 +55,11 @@
 						<span class="library__src">{item.src || 'файл не привязан'}</span>
 					</div>
 					<div class="library__actions">
-						{#if !item.src}<UiBadge tone="idle">заглушка</UiBadge>{/if}
+						{#if !item.src}
+							<UiBadge tone="idle">заглушка</UiBadge>
+						{:else if item.type === 'video'}
+							<UiBadge tone="ok">видео</UiBadge>
+						{/if}
 						<UiButton variant="danger" size="sm" onclick={() => remove(item.id)}>Удалить</UiButton>
 					</div>
 				</li>
@@ -106,6 +122,13 @@
 		overflow: hidden;
 		border-radius: var(--r-sm);
 		background: var(--c-surface-alt);
+	}
+
+	.library__video {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
 	}
 
 	.library__preview img {

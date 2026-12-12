@@ -105,7 +105,9 @@
 				<li>
 					<span class="publish__dot publish__dot--media" aria-hidden="true"></span>
 					<span class="publish__name">{file.name}</span>
-					<span class="publish__path">{file.path}{file.isHeic ? ' · будет пережат в WebP' : ''}</span>
+					<span class="publish__path">
+						{file.path}{file.isHeic ? ' · будет пережат в WebP' : ''}{file.kind === 'video' ? ' · будет перекодировано в MP4' : ''}
+					</span>
 				</li>
 			{/each}
 			{#each deletes as path (path)}
