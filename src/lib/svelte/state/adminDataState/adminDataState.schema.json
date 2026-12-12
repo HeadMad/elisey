@@ -1,0 +1,26 @@
+{
+  "name": "adminDataState",
+  "type": "store",
+  "svelteVersion": 5,
+  "description": "Черновики JSON-файлов данных: загрузка из репозитория, правка, откат и список изменений",
+  "imports": ["src/lib/js/adminFiles", "src/lib/js/jsonText"],
+  "props": [
+    { "name": "records", "type": "Record<string, object>", "required": true, "description": "По ключу файла: text, original, sha, loaded, error" },
+    { "name": "status", "type": "'idle'|'loading'|'ready'|'partial'|'error'", "required": true },
+    { "name": "error", "type": "string", "required": true },
+    { "name": "dirtyKeys", "type": "string[]", "required": true },
+    { "name": "invalidKeys", "type": "string[]", "required": true },
+    { "name": "hasChanges", "type": "boolean", "required": true }
+  ],
+  "methods": [
+    { "name": "load", "signature": "load(client: GitHubClient) => Promise<boolean>" },
+    { "name": "text", "signature": "text(key: string) => string" },
+    { "name": "setText", "signature": "setText(key: string, text: string) => void" },
+    { "name": "format", "signature": "format(key: string) => boolean" },
+    { "name": "revert", "signature": "revert(key: string) => void" },
+    { "name": "revertAll", "signature": "revertAll() => void" },
+    { "name": "pendingFiles", "signature": "pendingFiles() => Array<{ path, text }>", "description": "Только валидные изменённые файлы" },
+    { "name": "summary", "signature": "summary(key: string) => string" },
+    { "name": "markSaved", "signature": "markSaved(commit: { sha: string }) => void" }
+  ]
+}

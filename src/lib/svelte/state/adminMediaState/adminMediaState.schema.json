@@ -1,0 +1,27 @@
+{
+  "name": "adminMediaState",
+  "type": "store",
+  "svelteVersion": 5,
+  "description": "Очередь загрузок админки: проверка файлов, имя в static/media и чтение в base64",
+  "imports": ["src/lib/js/uniqueId", "src/lib/js/adminFiles", "src/lib/js/mediaKind"],
+  "props": [
+    { "name": "queue", "type": "object[]", "required": true, "description": "id, name, path, src, kind, isHeic, size, status, error, base64, caption" },
+    { "name": "totalBytes", "type": "number", "required": true },
+    { "name": "readyCount", "type": "number", "required": true },
+    { "name": "failedCount", "type": "number", "required": true },
+    { "name": "isBusy", "type": "boolean", "required": true },
+    { "name": "deletePaths", "type": "string[]", "required": true }
+  ],
+  "methods": [
+    { "name": "add", "signature": "add(files: FileList|File[]) => string[]", "description": "Возвращает id принятых файлов" },
+    { "name": "prepare", "signature": "prepare() => Promise<number>" },
+    { "name": "readyFiles", "signature": "readyFiles() => Array<{ path, base64, name, src, kind, isHeic, caption, size }>" },
+    { "name": "setCaption", "signature": "setCaption(id: string, caption: string) => void" },
+    { "name": "remove", "signature": "remove(id: string) => void" },
+    { "name": "clear", "signature": "clear() => void" },
+    { "name": "dropUploaded", "signature": "dropUploaded(ids: string[]) => void" },
+    { "name": "markAttached", "signature": "markAttached(ids: string[]) => void", "description": "Помечает файлы, уже добавленные в черновик media.json" },
+    { "name": "markDelete", "signature": "markDelete(path: string) => void", "description": "Файл к удалению в том же коммите" },
+    { "name": "clearDeletes", "signature": "clearDeletes() => void" }
+  ]
+}

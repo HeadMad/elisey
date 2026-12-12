@@ -1,0 +1,23 @@
+{
+  "name": "adminAuthState",
+  "type": "store",
+  "svelteVersion": 5,
+  "description": "Сессия админки: PAT в localStorage с откатом на cookie, проверка токена и клиент GitHub API",
+  "imports": ["src/lib/js/safeStorage", "src/lib/js/githubApi", "src/lib/js/cookieJar", "src/lib/js/adminFiles"],
+  "props": [
+    { "name": "token", "type": "string", "required": true, "description": "PAT; наружу отдаётся, но в интерфейсе маскируется" },
+    { "name": "owner", "type": "string", "required": true },
+    { "name": "repo", "type": "string", "required": true },
+    { "name": "branch", "type": "string", "required": true },
+    { "name": "user", "type": "string", "required": true, "description": "Логин владельца токена" },
+    { "name": "status", "type": "'idle'|'restored'|'loading'|'ready'|'error'", "required": true },
+    { "name": "error", "type": "string", "required": true },
+    { "name": "isAuthenticated", "type": "boolean", "required": true },
+    { "name": "client", "type": "object|null", "required": true, "description": "Готовый клиент GitHub API или null" }
+  ],
+  "methods": [
+    { "name": "signIn", "signature": "signIn({ token, owner, repo, branch, remember? }) => Promise<boolean>" },
+    { "name": "refresh", "signature": "refresh() => Promise<boolean>" },
+    { "name": "signOut", "signature": "signOut() => void", "description": "Чистит localStorage и cookie" }
+  ]
+}
