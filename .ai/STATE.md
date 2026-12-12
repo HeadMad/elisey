@@ -1,23 +1,27 @@
 # AI State
 
 ## Сделано (последняя задача)
-- Развёрнут каркас репозитория: SvelteKit 5 + runes + `adapter-static`, пререндер всей статики.
-- 6 слоёв, 42 модуля; каждый — папка + реализация + `*.schema.json` + `index.js`.
-- `scripts/ai-sync.js` генерирует `.ai/MAP.md` и падает с кодом 1 на модуле без barrel/схемы.
-- Подводный камень: `UiToggle` нельзя биндить к геттеру стора — добавлен `onchange`, геттер
-  `themeState.isDark` остаётся read-only.
-- Подводный камень: `git clone` с токеном в URL пишет токен в `.git/config` — URL сразу
-  переустановлен на чистый, токен живёт только в `.env`.
+- Добавлен деплой на GitHub Pages: `.github/workflows/deploy.yml`, `build` → `deploy-pages`,
+  права `contents: read` / `pages: write` / `id-token: write`, группа `concurrency: pages`.
+- В workflow перед сборкой вызывается `npm run ai:sync` — нарушение структуры модулей роняет деплой.
+- Подключён домен `elisey.headmad.ru`: `static/CNAME`, `static/.nojekyll`, Pages включён через API
+  с `build_type: workflow`; `base` пустой, потому что домен обслуживает корень.
+- Подводный камень: `PUT /pages` с `build_type` и `https_enforced` отдаёт 404 «certificate does not
+  exist yet» — домен ставится отдельным запросом только с `cname`.
+- Подводный камень: `PUT /pages` без `-o` печатает тело ошибки как «успех»; код ответа проверять
+  отдельно (`-w`), а `204` означает применение.
 
 ## Изменённые файлы
-- `package.json`, `svelte.config.js`, `vite.config.js`, `jsconfig.json`
-- `src/app.css`, `src/app.html`, `src/routes/*`
-- `src/lib/js/*` (8), `src/lib/svelte/state/*` (5), `ui/*` (13), `features/*` (7), `widgets/*` (7), `pages/*` (1)
-- `scripts/ai-sync.js`, `CLAUDE.md`, `docs/*`, `README.md`
+- `.github/workflows/deploy.yml`
+- `static/CNAME`, `static/.nojekyll`
+- `svelte.config.js` (`paths.base` из `BASE_PATH`)
+- `docs/DEPLOY.md`, `CLAUDE.md`, `README.md`
 
 ## Проверка
+- `npm run ai:sync`: 42 модуля валидны
 - `npm run check`: 0 errors, 0 warnings
-- `npm run build`: успешно, 42 модуля валидны
+- `npm run build`: успешно, `build/CNAME` и `build/.nojekyll` на месте, ассеты `/_app/…`
 
 ## Следующий шаг
-- Добавить `node --test` для `volleyballStats` и `formatMeasure` (см. `docs/TESTING.md`).
+- После первого зелёного прогона включить `https_enforced` (сейчас `false`, ждёт сертификат)
+  и проверить, что `https://elisey.headmad.ru/_app/immutable/...` отдаёт 200.

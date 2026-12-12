@@ -24,7 +24,14 @@
 - Данные только в `localStorage` через слой `state`; сетевых вызовов не добавлять.
 - Стили — в `<style>` модуля; в `app.css` живут только токены и темы.
 
-## 4. Завершение задачи
+## 4. Деплой
+
+- Продакшен: GitHub Pages, домен `elisey.headmad.ru`, workflow `.github/workflows/deploy.yml`.
+- Сайт живёт в корне домена: `paths.base = ''`. Другой base — только через `BASE_PATH`.
+- `static/CNAME` и `static/.nojekyll` не удалять: без них кастомный домен и ассеты ломаются.
+- Подробности и откат — `docs/DEPLOY.md`.
+
+## 5. Завершение задачи
 
 - `npm run ai:sync && npm run check | tail -n 20`.
 - Проверить `git status`: `.env` не в индексе.

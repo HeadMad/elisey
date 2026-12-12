@@ -17,6 +17,11 @@ npm run build      # прод-сборка в build/
 npm run ai:sync    # пересобрать .ai/MAP.md и проверить структуру модулей
 ```
 
+## Деплой
+
+Пуш в `main` собирает сайт и публикует его на <https://elisey.headmad.ru/> через GitHub Pages
+(`.github/workflows/deploy.yml`). Домен и откат описаны в `docs/DEPLOY.md`.
+
 ## Архитектура в двух строках
 
 Шесть слоёв, импорт строго вниз: `pages → widgets → features → ui → state → js`.
