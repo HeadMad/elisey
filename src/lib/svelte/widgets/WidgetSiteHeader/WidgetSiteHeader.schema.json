@@ -1,0 +1,13 @@
+{
+  "name": "WidgetSiteHeader",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Верхняя панель: номер игрока, навигация по секциям и переключение темы",
+  "imports": [
+    "src/lib/svelte/state/profileState",
+    "src/lib/svelte/state/themeState",
+    "src/lib/svelte/ui/UiPillAction",
+    "src/lib/svelte/ui/UiToggle"
+  ],
+  "props": []
+}

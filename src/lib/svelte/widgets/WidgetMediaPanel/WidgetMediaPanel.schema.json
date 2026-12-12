@@ -1,0 +1,12 @@
+{
+  "name": "WidgetMediaPanel",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Медийная область: новости с фильтром и галерея кадров",
+  "imports": [
+    "src/lib/svelte/features/FeatureGalleryGrid",
+    "src/lib/svelte/features/FeatureNewsFeed",
+    "src/lib/svelte/ui/UiSectionTitle"
+  ],
+  "props": []
+}

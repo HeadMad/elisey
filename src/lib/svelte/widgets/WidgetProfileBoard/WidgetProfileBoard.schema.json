@@ -1,0 +1,15 @@
+{
+  "name": "WidgetProfileBoard",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Карточка игрока: портрет, амплуа, антропометрия и вход в редактирование",
+  "imports": [
+    "src/lib/js/formatMeasure",
+    "src/lib/svelte/state/profileState",
+    "src/lib/svelte/features/FeatureProfileEditor",
+    "src/lib/svelte/ui/UiCard",
+    "src/lib/svelte/ui/UiPortrait",
+    "src/lib/svelte/ui/UiStatTile"
+  ],
+  "props": []
+}

@@ -1,0 +1,13 @@
+{
+  "name": "WidgetHero",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Первый экран: вертикальное имя, портрет и плашка с ключевой статистикой",
+  "imports": [
+    "src/lib/js/playerSeed",
+    "src/lib/js/formatMeasure",
+    "src/lib/svelte/state/profileState",
+    "src/lib/svelte/ui/UiPortrait"
+  ],
+  "props": []
+}

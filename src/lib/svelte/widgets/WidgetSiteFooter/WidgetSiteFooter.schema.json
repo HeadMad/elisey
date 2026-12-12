@@ -1,0 +1,12 @@
+{
+  "name": "WidgetSiteFooter",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Подвал: карта секций, контакты игрока и вертикальный номер с фамилией",
+  "imports": [
+    "src/lib/js/playerSeed",
+    "src/lib/svelte/state/profileState",
+    "src/lib/svelte/ui/UiPillAction"
+  ],
+  "props": []
+}

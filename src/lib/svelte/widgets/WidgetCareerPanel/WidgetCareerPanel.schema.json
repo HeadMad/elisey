@@ -1,0 +1,12 @@
+{
+  "name": "WidgetCareerPanel",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Область карьеры: лента вех и таблица клубной истории под общим заголовком",
+  "imports": [
+    "src/lib/svelte/features/FeatureCareerTimeline",
+    "src/lib/svelte/features/FeatureClubHistory",
+    "src/lib/svelte/ui/UiSectionTitle"
+  ],
+  "props": []
+}

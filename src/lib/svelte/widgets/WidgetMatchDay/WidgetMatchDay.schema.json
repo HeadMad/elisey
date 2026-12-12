@@ -1,0 +1,12 @@
+{
+  "name": "WidgetMatchDay",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Область статистики и календаря: сводка сезона и расписание матчей",
+  "imports": [
+    "src/lib/svelte/features/FeatureMatchList",
+    "src/lib/svelte/features/FeatureStatSummary",
+    "src/lib/svelte/ui/UiSectionTitle"
+  ],
+  "props": []
+}
