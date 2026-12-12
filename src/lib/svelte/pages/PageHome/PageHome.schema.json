@@ -1,0 +1,16 @@
+{
+  "name": "PageHome",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Главный экран профиля: собирает все области сайта в единый лист",
+  "imports": [
+    "src/lib/svelte/widgets/WidgetCareerPanel",
+    "src/lib/svelte/widgets/WidgetHero",
+    "src/lib/svelte/widgets/WidgetMatchDay",
+    "src/lib/svelte/widgets/WidgetMediaPanel",
+    "src/lib/svelte/widgets/WidgetProfileBoard",
+    "src/lib/svelte/widgets/WidgetSiteFooter",
+    "src/lib/svelte/widgets/WidgetSiteHeader"
+  ],
+  "props": []
+}
