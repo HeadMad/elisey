@@ -1,20 +1,25 @@
 {
   "name": "mediaKind",
   "type": "util",
-  "description": "Классификация загружаемых файлов: тип, расширение, HEIC-признак, безопасное имя и размер",
+  "description": "Классификация загружаемых файлов: тип, расширение, HEIC и видео-признаки, лимиты и имя",
   "imports": [],
   "methods": [
     { "name": "extensionOf", "signature": "extensionOf(name: string) => string" },
     { "name": "baseNameOf", "signature": "baseNameOf(name: string) => string" },
     { "name": "mediaKind", "signature": "mediaKind(name: string) => 'image'|'video'|'unknown'" },
     { "name": "isHeic", "signature": "isHeic(name: string) => boolean" },
+    { "name": "isVideo", "signature": "isVideo(name: string) => boolean" },
+    { "name": "needsTranscode", "signature": "needsTranscode(name: string) => boolean", "description": "Видео .mov/.m4v, которое CI перекодирует в H.264 MP4" },
     { "name": "isConvertible", "signature": "isConvertible(name: string) => boolean" },
     { "name": "slugify", "signature": "slugify(name: string) => string", "description": "Транслит кириллицы и безопасный slug до 48 символов" },
     { "name": "mediaFileName", "signature": "mediaFileName(originalName: string, token: string) => string" },
     { "name": "humanSize", "signature": "humanSize(bytes: number) => string" },
+    { "name": "limitFor", "signature": "limitFor(name: string) => number", "description": "25 МБ для изображения, 50 МБ для видео" },
     { "name": "uploadProblem", "signature": "uploadProblem(file: File) => string", "description": "Пустая строка, если файл принимается" }
   ],
   "props": [
-    { "name": "MAX_UPLOAD_BYTES", "type": "number", "required": true, "description": "25 МБ — предел одного файла для Contents API" }
+    { "name": "MAX_IMAGE_BYTES", "type": "number", "required": true, "description": "25 МБ на изображение" },
+    { "name": "MAX_VIDEO_BYTES", "type": "number", "required": true, "description": "50 МБ на видео до транскодинга" },
+    { "name": "MAX_UPLOAD_BYTES", "type": "number", "required": true, "description": "Алиас предела изображения" }
   ]
 }

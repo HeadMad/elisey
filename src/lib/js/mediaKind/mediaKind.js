@@ -1,10 +1,16 @@
 /**
- * Классификация загружаемых файлов: тип, расширение, HEIC-признак, безопасное имя и размер.
+ * Классификация загружаемых файлов: тип, расширение, HEIC и видео-признаки, лимиты и имя.
  */
 export const HEIC_EXTENSIONS = ['heic', 'heif'];
 export const IMAGE_EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp', 'avif', 'gif', 'svg'];
-export const VIDEO_EXTENSIONS = ['mp4', 'webm'];
-export const MAX_UPLOAD_BYTES = 25 * 1024 * 1024;
+export const VIDEO_EXTENSIONS = ['mp4', 'webm', 'mov', 'm4v'];
+/** Пережимаем в CI: .mov/.m4v от телефона почти всегда HEVC и в браузере не играют. */
+export const TRANSCODE_EXTENSIONS = ['mov', 'm4v'];
+
+export const MAX_IMAGE_BYTES = 25 * 1024 * 1024;
+export const MAX_VIDEO_BYTES = 50 * 1024 * 1024;
+/** Обратная совместимость: предел картинки. */
+export const MAX_UPLOAD_BYTES = MAX_IMAGE_BYTES;
 
 export function extensionOf(name) {
 	const match = /\.([a-z0-9]+)$/i.exec(String(name ?? ''));
@@ -24,6 +30,15 @@ export function mediaKind(name) {
 
 export function isHeic(name) {
 	return HEIC_EXTENSIONS.includes(extensionOf(name));
+}
+
+export function isVideo(name) {
+	return VIDEO_EXTENSIONS.includes(extensionOf(name));
+}
+
+/** Видео, которое CI обязан перекодировать в H.264 MP4. */
+export function needsTranscode(name) {
+	return TRANSCODE_EXTENSIONS.includes(extensionOf(name));
 }
 
 /** GIF и SVG не пережимаем: анимация и вектор ломаются при конвертации. */
@@ -59,10 +74,17 @@ export function humanSize(bytes) {
 	return `${value < 10 ? value.toFixed(1) : Math.round(value)} ${units[index]}`;
 }
 
+/** Предел для конкретного файла: видео тяжелее, но и режется сильнее при транскодинге. */
+export function limitFor(name) {
+	return mediaKind(name) === 'video' ? MAX_VIDEO_BYTES : MAX_IMAGE_BYTES;
+}
+
 /** Причина отказа или пустая строка, если файл принимается. */
 export function uploadProblem(file) {
 	if (!file) return 'Файл не выбран.';
-	if (mediaKind(file.name) === 'unknown') return `Формат .${extensionOf(file.name) || '?'} не поддерживается.`;
-	if (file.size > MAX_UPLOAD_BYTES) return `Файл больше ${humanSize(MAX_UPLOAD_BYTES)}.`;
+	const kind = mediaKind(file.name);
+	if (kind === 'unknown') return `Формат .${extensionOf(file.name) || '?'} не поддерживается.`;
+	const limit = limitFor(file.name);
+	if (file.size > limit) return `Файл больше ${humanSize(limit)} (${kind === 'video' ? 'видео' : 'изображение'}).`;
 	return '';
 }

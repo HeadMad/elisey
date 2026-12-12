@@ -5,6 +5,6 @@
   "imports": ["src/lib/data/media.json"],
   "props": [
     { "name": "NEWS_FEED", "type": "object[]", "required": true, "description": "id, title, tag, tone" },
-    { "name": "GALLERY_ITEMS", "type": "object[]", "required": true, "description": "id, caption, tone, duration, likes, src — src это путь вида /media/имя.webp" }
+    { "name": "GALLERY_ITEMS", "type": "object[]", "required": true, "description": "id, caption, tone, duration, likes, src, type, poster — type video включает видеоплеер" }
   ]
 }
