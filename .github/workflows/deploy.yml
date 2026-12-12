@@ -5,14 +5,8 @@ on:
     branches: [main]
   workflow_dispatch:
 
-# GitHub Pages требует эти права: contents — чтение репозитория,
-# pages — публикация, id-token — OIDC-подпись артефакта от deploy-pages.
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-# Параллельные пуши не должны гоняться за один и тот же сайт.
+# Права выдаются точечно по джобам: сборке нужна запись, чтобы коммитить
+# нормализованные HEIC → WebP, деплою — только публикация артефакта.
 concurrency:
   group: pages
   cancel-in-progress: true
@@ -20,13 +14,16 @@ concurrency:
 env:
   NODE_VERSION: '20'
   # Домен обслуживает сайт из корня, поэтому base path пустой.
-  # Для project-страниц без своего домена здесь было бы '/elisey'.
   PUBLIC_BASE_PATH: ''
 
 jobs:
   build:
     name: Build
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -40,7 +37,28 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # Контракт проекта: память агента и структура модулей проверяются до сборки.
+      - name: Install HEIF tooling
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libheif-examples
+
+      - name: Normalize media (HEIC → WebP)
+        run: npm run media:normalize
+
+      # Пуш этим токеном не запускает новый workflow — рекурсии нет,
+      # а сборка продолжается уже с пережатыми файлами.
+      - name: Commit normalized media
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add static/media src/lib/data
+            git commit -m "chore(media): normalize uploads to webp"
+            git push
+          else
+            echo "Медиа уже нормализовано."
+          fi
+
       - name: Verify module structure
         run: npm run ai:sync
 
@@ -64,6 +82,9 @@ jobs:
     name: Deploy
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
