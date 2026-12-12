@@ -1,10 +1,10 @@
 {
   "name": "playerSeed",
   "type": "data",
-  "description": "Исходные данные профиля игрока: антропометрия, амплуа, контакты и обложка hero",
-  "imports": [],
+  "description": "Данные профиля игрока из profile.json: антропометрия, амплуа и контакты",
+  "imports": ["src/lib/data/profile.json"],
   "props": [
-    { "name": "PLAYER_PROFILE", "type": "object", "required": true, "description": "fullName, displayName, latinFirst, latinLast, position, number, height, weight, spike, block, city, born, club, bio" },
+    { "name": "PLAYER_PROFILE", "type": "object", "required": true, "description": "fullName, displayName, latinFirst, latinLast, position, number, height, weight, spike, block, city, born, club, photo, bio" },
     { "name": "HERO_CALLOUT", "type": "object", "required": true, "description": "value, label, note, caption — плашка со статистикой на первом экране" },
     { "name": "POSITION_OPTIONS", "type": "string[]", "required": true, "description": "Допустимые амплуа для формы профиля" },
     { "name": "SOCIAL_LINKS", "type": "object[]", "required": true, "description": "id, label, handle, href — внешние ссылки подвала" }

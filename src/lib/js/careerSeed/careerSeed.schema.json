@@ -1,8 +1,8 @@
 {
   "name": "careerSeed",
   "type": "data",
-  "description": "Исходные данные карьеры: вехи и история клубов с игровыми номерами",
-  "imports": [],
+  "description": "Данные карьеры из career.json: вехи и история клубов",
+  "imports": ["src/lib/data/career.json"],
   "props": [
     { "name": "CAREER_MILESTONES", "type": "object[]", "required": true, "description": "id, code, year, title, summary" },
     { "name": "CLUB_HISTORY", "type": "object[]", "required": true, "description": "id, club, city, from, to|null, number" }

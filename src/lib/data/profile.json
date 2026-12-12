@@ -1,0 +1,37 @@
+{
+  "player": {
+    "fullName": "Малаев Елисей",
+    "displayName": "Елисей Малаев",
+    "latinFirst": "ELISEY",
+    "latinLast": "MALAEV",
+    "position": "Доигровщик",
+    "number": 11,
+    "height": 198,
+    "weight": 88,
+    "spike": 355,
+    "block": 338,
+    "city": "Казань",
+    "born": 2001,
+    "club": "Зенит-Казань",
+    "photo": "",
+    "bio": "Доигровщик с высоким съёмом и агрессивной подачей. Держит приём на планере, закрывает блоком диагональ и берёт на себя мячи в концовках партий."
+  },
+  "hero": {
+    "value": 214,
+    "label": "очков в атаке",
+    "note": "Плотная подача, быстрый замах и умение выбить блок в концовке партии.",
+    "caption": "Суперлига, сезон 2025"
+  },
+  "positionOptions": [
+    "Доигровщик",
+    "Диагональный",
+    "Центральный блокирующий",
+    "Связующий",
+    "Либеро"
+  ],
+  "socials": [
+    { "id": "social-tg", "label": "Telegram", "handle": "@elisey.malaev", "href": "https://t.me/" },
+    { "id": "social-vk", "label": "VK", "handle": "elisey.malaev", "href": "https://vk.com/" },
+    { "id": "social-club", "label": "Клубный профиль", "handle": "zenit-kazan", "href": "https://www.zenit-kazan.com/" }
+  ]
+}

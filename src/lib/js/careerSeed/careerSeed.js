@@ -1,52 +1,7 @@
 /**
- * Исходные данные карьеры: вехи и история клубов с игровыми номерами.
+ * Данные карьеры из src/lib/data/career.json: вехи и история клубов.
  */
-export const CAREER_MILESTONES = [
-	{
-		id: 'career-debut',
-		code: '01',
-		year: 2019,
-		title: 'Дебют в Суперлиге',
-		summary:
-			'Первый матч на взрослом уровне в 18 лет: вышел на подачу в концовке третьей партии и закрыл блоком два мяча подряд.'
-	},
-	{
-		id: 'career-national',
-		code: '02',
-		year: 2022,
-		title: 'Первый вызов в сборную',
-		summary:
-			'Попал в расширенный состав на отбор: 41 очко в четырёх матчах при 52 % реализации атаки.'
-	},
-	{
-		id: 'career-cup',
-		code: '03',
-		year: 2023,
-		title: 'Кубок страны',
-		summary:
-			'Выиграл финал в четырёх партиях, реализовал 14 из 22 атак и получил приз лучшему нападающему турнира.'
-	},
-	{
-		id: 'career-title',
-		code: '04',
-		year: 2024,
-		title: 'Титул чемпиона Суперлиги',
-		summary:
-			'Сезон с 19 матчами в стартовом составе, 3,9 очка за партию и лучший процент приёма среди доигровщиков команды.'
-	},
-	{
-		id: 'career-mvp',
-		code: '05',
-		year: 2025,
-		title: 'MVP финальной серии',
-		summary:
-			'Пять матчей плей-офф подряд с двузначной результативностью; в решающей игре 24 очка и четыре эйса.'
-	}
-];
+import careerData from '$lib/data/career.json';
 
-export const CLUB_HISTORY = [
-	{ id: 'club-current', club: 'Зенит-Казань', city: 'Казань', from: 2024, to: null, number: 11 },
-	{ id: 'club-belogorie', club: 'Белогорье', city: 'Белгород', from: 2021, to: 2024, number: 11 },
-	{ id: 'club-kuzbass', club: 'Кузбасс', city: 'Кемерово', from: 2019, to: 2021, number: 17 },
-	{ id: 'club-youth', club: 'Динамо-2', city: 'Москва', from: 2017, to: 2019, number: 7 }
-];
+export const CAREER_MILESTONES = careerData.milestones;
+export const CLUB_HISTORY = careerData.clubs;

@@ -1,8 +1,8 @@
 {
   "name": "matchSeed",
   "type": "data",
-  "description": "Календарь сезона и агрегированная статистика игрока по турнирам",
-  "imports": [],
+  "description": "Данные календаря из schedule.json: матчи и агрегаты сезона",
+  "imports": ["src/lib/data/schedule.json"],
   "props": [
     { "name": "MATCH_SCHEDULE", "type": "object[]", "required": true, "description": "id, tournament, date, time, opponent, city, sets: Array<[number, number]>" },
     { "name": "SEASON_AGGREGATE", "type": "object", "required": true, "description": "label, attackPoints, attackErrors, attackAttempts, blockPoints, acePoints, bestMatchPoints, matches" }

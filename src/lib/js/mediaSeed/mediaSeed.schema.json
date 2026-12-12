@@ -1,10 +1,10 @@
 {
   "name": "mediaSeed",
   "type": "data",
-  "description": "Лента новостей и кадры галереи для медийного блока профиля",
-  "imports": [],
+  "description": "Данные медиа из media.json: новости и кадры галереи со ссылками на файлы",
+  "imports": ["src/lib/data/media.json"],
   "props": [
     { "name": "NEWS_FEED", "type": "object[]", "required": true, "description": "id, title, tag, tone" },
-    { "name": "GALLERY_ITEMS", "type": "object[]", "required": true, "description": "id, caption, tone, duration, likes" }
+    { "name": "GALLERY_ITEMS", "type": "object[]", "required": true, "description": "id, caption, tone, duration, likes, src — src это путь вида /media/имя.webp" }
   ]
 }
