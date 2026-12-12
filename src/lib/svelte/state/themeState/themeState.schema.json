@@ -1,0 +1,15 @@
+{
+  "name": "themeState",
+  "type": "store",
+  "svelteVersion": 5,
+  "description": "Стор темы интерфейса: светлая и тёмная, значение применяется на html data-theme",
+  "imports": ["src/lib/js/safeStorage"],
+  "props": [
+    { "name": "theme", "type": "'light'|'dark'", "required": true },
+    { "name": "isDark", "type": "boolean", "required": true }
+  ],
+  "methods": [
+    { "name": "set", "signature": "set(value: 'light'|'dark') => void" },
+    { "name": "toggle", "signature": "toggle() => void" }
+  ]
+}

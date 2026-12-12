@@ -1,0 +1,16 @@
+{
+  "name": "profileState",
+  "type": "store",
+  "svelteVersion": 5,
+  "description": "Стор профиля игрока: антропометрия и амплуа с персистентностью в localStorage",
+  "imports": ["src/lib/js/safeStorage", "src/lib/js/playerSeed"],
+  "props": [
+    { "name": "profile", "type": "object", "required": true, "description": "Текущий профиль: поля PLAYER_PROFILE" },
+    { "name": "initials", "type": "string", "required": true, "description": "Инициалы из displayName" },
+    { "name": "isCustomized", "type": "boolean", "required": true, "description": "Отличается ли профиль от сида" }
+  ],
+  "methods": [
+    { "name": "update", "signature": "update(patch: Partial<Profile>) => void", "description": "Частичное обновление профиля с записью в localStorage" },
+    { "name": "reset", "signature": "reset() => void", "description": "Сброс к исходным данным из playerSeed" }
+  ]
+}

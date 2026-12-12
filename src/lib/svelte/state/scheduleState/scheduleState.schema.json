@@ -1,0 +1,19 @@
+{
+  "name": "scheduleState",
+  "type": "store",
+  "svelteVersion": 5,
+  "description": "Стор календаря: матчи по турнирам, отметки о результате и сводка сезона",
+  "imports": ["src/lib/js/safeStorage", "src/lib/js/matchSeed", "src/lib/js/volleyballStats"],
+  "props": [
+    { "name": "matches", "type": "object[]", "required": true },
+    { "name": "tournaments", "type": "Array<{ title: string, matches: object[] }>", "required": true, "description": "Матчи, сгруппированные по турниру и отсортированные по дате" },
+    { "name": "summary", "type": "object", "required": true, "description": "Результат summarizeMatches: played, wins, winRate, setRatio" },
+    { "name": "aggregate", "type": "object", "required": true, "description": "Агрегаты сезона из matchSeed" }
+  ],
+  "methods": [
+    { "name": "setScore", "signature": "setScore(id: string, sets: Array<[number, number]>) => void" },
+    { "name": "markWin", "signature": "markWin(id: string) => void" },
+    { "name": "resetMatch", "signature": "resetMatch(id: string) => void" },
+    { "name": "resetAll", "signature": "resetAll() => void" }
+  ]
+}

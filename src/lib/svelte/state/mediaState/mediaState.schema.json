@@ -1,0 +1,19 @@
+{
+  "name": "mediaState",
+  "type": "store",
+  "svelteVersion": 5,
+  "description": "Стор медиа: лента новостей с фильтром по тегу и галерея с лайками",
+  "imports": ["src/lib/js/safeStorage", "src/lib/js/mediaSeed"],
+  "props": [
+    { "name": "news", "type": "object[]", "required": true },
+    { "name": "gallery", "type": "object[]", "required": true },
+    { "name": "tags", "type": "string[]", "required": true },
+    { "name": "activeTag", "type": "string", "required": true },
+    { "name": "totalLikes", "type": "number", "required": true },
+    { "name": "likedIds", "type": "string[]", "required": true }
+  ],
+  "methods": [
+    { "name": "setTag", "signature": "setTag(tag: string) => void" },
+    { "name": "toggleLike", "signature": "toggleLike(id: string) => void" }
+  ]
+}

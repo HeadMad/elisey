@@ -1,0 +1,18 @@
+{
+  "name": "careerState",
+  "type": "store",
+  "svelteVersion": 5,
+  "description": "Стор карьеры: вехи игрока и история клубов с сортировкой и персистентностью",
+  "imports": ["src/lib/js/safeStorage", "src/lib/js/careerSeed", "src/lib/js/uniqueId"],
+  "props": [
+    { "name": "milestones", "type": "object[]", "required": true, "description": "Вехи, отсортированные по году: id, code, year, title, summary" },
+    { "name": "clubs", "type": "object[]", "required": true, "description": "История клубов в текущем порядке сортировки" },
+    { "name": "clubOrder", "type": "'desc'|'asc'", "required": true },
+    { "name": "totalSeasons", "type": "number", "required": true }
+  ],
+  "methods": [
+    { "name": "addMilestone", "signature": "addMilestone({ title: string, summary: string, year: number }) => object", "description": "Добавляет веху с автоматическим кодом 01, 02, ..." },
+    { "name": "removeMilestone", "signature": "removeMilestone(id: string) => void" },
+    { "name": "toggleClubOrder", "signature": "toggleClubOrder() => void" }
+  ]
+}
