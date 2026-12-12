@@ -15,6 +15,7 @@
 					tone={item.tone}
 					badge={item.duration}
 					active={isLiked}
+					src={item.src ?? ''}
 					onclick={() => mediaState.toggleLike(item.id)}
 				/>
 				<div class="gallery__meta">
