@@ -10,7 +10,7 @@
     "weight": 88,
     "spike": 355,
     "block": 338,
-    "city": "Казань",
+    "city": "Ангарск",
     "born": 2001,
     "club": "Зенит-Казань",
     "photo": "",
@@ -30,8 +30,23 @@
     "Либеро"
   ],
   "socials": [
-    { "id": "social-tg", "label": "Telegram", "handle": "@elisey.malaev", "href": "https://t.me/" },
-    { "id": "social-vk", "label": "VK", "handle": "elisey.malaev", "href": "https://vk.com/" },
-    { "id": "social-club", "label": "Клубный профиль", "handle": "zenit-kazan", "href": "https://www.zenit-kazan.com/" }
+    {
+      "id": "social-tg",
+      "label": "Telegram",
+      "handle": "@elisey.malaev",
+      "href": "https://t.me/"
+    },
+    {
+      "id": "social-vk",
+      "label": "VK",
+      "handle": "elisey.malaev",
+      "href": "https://vk.com/"
+    },
+    {
+      "id": "social-club",
+      "label": "Клубный профиль",
+      "handle": "zenit-kazan",
+      "href": "https://www.zenit-kazan.com/"
+    }
   ]
 }
