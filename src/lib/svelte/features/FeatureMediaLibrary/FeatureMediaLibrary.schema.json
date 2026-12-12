@@ -1,0 +1,15 @@
+{
+  "name": "FeatureMediaLibrary",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Библиотека кадров: превью, подписи и удаление записи вместе с файлом",
+  "imports": [
+    "src/lib/js/assetUrl",
+    "src/lib/js/mediaCatalog",
+    "src/lib/svelte/state/adminDataState",
+    "src/lib/svelte/state/adminMediaState",
+    "src/lib/svelte/ui/UiBadge",
+    "src/lib/svelte/ui/UiButton"
+  ],
+  "props": []
+}

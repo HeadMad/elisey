@@ -1,0 +1,18 @@
+{
+  "name": "FeatureAdminPublish",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Публикация: список изменений, коммит одним заходом и статус запущенного деплоя",
+  "imports": [
+    "src/lib/svelte/state/adminAuthState",
+    "src/lib/svelte/state/adminDataState",
+    "src/lib/svelte/state/adminMediaState",
+    "src/lib/svelte/ui/UiAlert",
+    "src/lib/svelte/ui/UiBadge",
+    "src/lib/svelte/ui/UiButton",
+    "src/lib/svelte/ui/UiCard",
+    "src/lib/svelte/ui/UiField",
+    "src/lib/svelte/ui/UiSpinner"
+  ],
+  "props": []
+}

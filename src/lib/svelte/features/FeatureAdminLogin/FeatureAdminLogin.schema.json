@@ -1,0 +1,16 @@
+{
+  "name": "FeatureAdminLogin",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Вход в админку: PAT, репозиторий и ветка с проверкой токена перед сохранением",
+  "imports": [
+    "src/lib/svelte/state/adminAuthState",
+    "src/lib/svelte/ui/UiAlert",
+    "src/lib/svelte/ui/UiButton",
+    "src/lib/svelte/ui/UiCard",
+    "src/lib/svelte/ui/UiField",
+    "src/lib/svelte/ui/UiSpinner",
+    "src/lib/svelte/ui/UiToggle"
+  ],
+  "props": []
+}

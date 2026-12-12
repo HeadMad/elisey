@@ -1,0 +1,18 @@
+{
+  "name": "FeatureMediaUploader",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Загрузка медиа: очередь, подписи, HEIC-предупреждение и добавление кадров в media.json",
+  "imports": [
+    "src/lib/js/mediaCatalog",
+    "src/lib/js/mediaKind",
+    "src/lib/svelte/state/adminDataState",
+    "src/lib/svelte/state/adminMediaState",
+    "src/lib/svelte/ui/UiAlert",
+    "src/lib/svelte/ui/UiBadge",
+    "src/lib/svelte/ui/UiButton",
+    "src/lib/svelte/ui/UiDropzone",
+    "src/lib/svelte/ui/UiField"
+  ],
+  "props": []
+}

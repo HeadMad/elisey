@@ -1,0 +1,16 @@
+{
+  "name": "FeatureJsonEditor",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Редактор одного JSON-файла данных: валидация, форматирование, откат и сохранение",
+  "imports": [
+    "src/lib/js/jsonText",
+    "src/lib/svelte/state/adminDataState",
+    "src/lib/svelte/ui/UiAlert",
+    "src/lib/svelte/ui/UiButton",
+    "src/lib/svelte/ui/UiField"
+  ],
+  "props": [
+    { "name": "fileKey", "type": "string", "required": true, "description": "Ключ из adminFiles/DATA_FILES" }
+  ]
+}
