@@ -1,0 +1,13 @@
+{
+  "name": "mediaCatalog",
+  "type": "util",
+  "description": "Правки каталога галереи внутри media.json: добавление, удаление и поиск осиротевших файлов",
+  "imports": ["src/lib/js/jsonText"],
+  "methods": [
+    { "name": "appendToGallery", "signature": "appendToGallery(text: string, item: object) => string" },
+    { "name": "removeFromGallery", "signature": "removeFromGallery(text: string, id: string) => { text: string, removedSrc: string, stillUsed: boolean }" },
+    { "name": "galleryOf", "signature": "galleryOf(text: string) => object[]" },
+    { "name": "referencedPaths", "signature": "referencedPaths(text: string, prefix?: string) => string[]" }
+  ],
+  "props": []
+}

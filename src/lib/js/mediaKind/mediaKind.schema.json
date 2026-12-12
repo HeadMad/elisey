@@ -1,0 +1,20 @@
+{
+  "name": "mediaKind",
+  "type": "util",
+  "description": "Классификация загружаемых файлов: тип, расширение, HEIC-признак, безопасное имя и размер",
+  "imports": [],
+  "methods": [
+    { "name": "extensionOf", "signature": "extensionOf(name: string) => string" },
+    { "name": "baseNameOf", "signature": "baseNameOf(name: string) => string" },
+    { "name": "mediaKind", "signature": "mediaKind(name: string) => 'image'|'video'|'unknown'" },
+    { "name": "isHeic", "signature": "isHeic(name: string) => boolean" },
+    { "name": "isConvertible", "signature": "isConvertible(name: string) => boolean" },
+    { "name": "slugify", "signature": "slugify(name: string) => string", "description": "Транслит кириллицы и безопасный slug до 48 символов" },
+    { "name": "mediaFileName", "signature": "mediaFileName(originalName: string, token: string) => string" },
+    { "name": "humanSize", "signature": "humanSize(bytes: number) => string" },
+    { "name": "uploadProblem", "signature": "uploadProblem(file: File) => string", "description": "Пустая строка, если файл принимается" }
+  ],
+  "props": [
+    { "name": "MAX_UPLOAD_BYTES", "type": "number", "required": true, "description": "25 МБ — предел одного файла для Contents API" }
+  ]
+}

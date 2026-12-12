@@ -1,0 +1,16 @@
+{
+  "name": "githubApi",
+  "type": "util",
+  "description": "Клиент GitHub REST API для браузера: чтение файлов, атомарный коммит и запуск деплоя",
+  "imports": [],
+  "methods": [
+    { "name": "createGitHubClient", "signature": "createGitHubClient({ token, owner, repo, branch? }) => GitHubClient" },
+    { "name": "whoami", "signature": "() => Promise<{ login: string, name: string }>" },
+    { "name": "fileInfo", "signature": "(path: string) => Promise<{ sha, size, path }|null>" },
+    { "name": "readFile", "signature": "(path: string) => Promise<{ sha, size, base64, text }>", "description": "Отсутствующий файл даёт sha: null и пустой текст" },
+    { "name": "commitFiles", "signature": "({ files: Array<{ path, base64?, text?, delete? }>, message: string }) => Promise<{ sha, url, count }>", "description": "Один коммит на все файлы через Git Data API" },
+    { "name": "dispatchWorkflow", "signature": "(workflowFile: string) => Promise<boolean>" },
+    { "name": "latestRun", "signature": "(workflowFile: string) => Promise<{ id, status, conclusion, url, sha, createdAt }|null>" }
+  ],
+  "props": []
+}

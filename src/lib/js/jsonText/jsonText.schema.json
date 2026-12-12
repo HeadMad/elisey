@@ -1,0 +1,14 @@
+{
+  "name": "jsonText",
+  "type": "util",
+  "description": "Разбор и форматирование JSON-файлов данных с указанием строки ошибки",
+  "imports": [],
+  "methods": [
+    { "name": "parseJson", "signature": "parseJson(text: string) => { ok, value, error, line }" },
+    { "name": "formatJson", "signature": "formatJson(value: any) => string" },
+    { "name": "normalizeJson", "signature": "normalizeJson(text: string) => { ok, text, error, line }" },
+    { "name": "summarize", "signature": "summarize(value: any) => string" },
+    { "name": "isEqualText", "signature": "isEqualText(left: string, right: string) => boolean" }
+  ],
+  "props": []
+}

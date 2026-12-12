@@ -1,0 +1,16 @@
+{
+  "name": "adminFiles",
+  "type": "data",
+  "description": "Реестр JSON-файлов данных и путей медиа, которые редактирует админка",
+  "imports": [],
+  "props": [
+    { "name": "REPOSITORY", "type": "object", "required": true, "description": "owner, repo, branch по умолчанию" },
+    { "name": "DATA_FILES", "type": "object[]", "required": true, "description": "key, path, title, hint — редактируемые JSON-файлы" },
+    { "name": "MEDIA_DIR", "type": "string", "required": true },
+    { "name": "MEDIA_PUBLIC_PREFIX", "type": "string", "required": true }
+  ],
+  "methods": [
+    { "name": "dataFileByKey", "signature": "dataFileByKey(key: string) => object|null" },
+    { "name": "dataFilePath", "signature": "dataFilePath(key: string) => string" }
+  ]
+}

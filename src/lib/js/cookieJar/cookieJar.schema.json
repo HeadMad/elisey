@@ -1,0 +1,12 @@
+{
+  "name": "cookieJar",
+  "type": "util",
+  "description": "Минимальная обёртка над document.cookie как резервное хранилище, если localStorage недоступен",
+  "imports": [],
+  "methods": [
+    { "name": "readCookie", "signature": "(name: string) => string" },
+    { "name": "writeCookie", "signature": "(name: string, value: string, { days?, sameSite? }?) => boolean" },
+    { "name": "removeCookie", "signature": "(name: string) => boolean" }
+  ],
+  "props": []
+}

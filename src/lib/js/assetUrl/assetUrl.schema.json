@@ -1,0 +1,10 @@
+{
+  "name": "assetUrl",
+  "type": "util",
+  "description": "Склейка base path SvelteKit с путём статики, чтобы ассеты работали и на домене, и на подпути",
+  "imports": [],
+  "methods": [
+    { "name": "assetUrl", "signature": "assetUrl(base: string, src: string) => string", "description": "Внешние URL и data: возвращаются как есть" }
+  ],
+  "props": []
+}

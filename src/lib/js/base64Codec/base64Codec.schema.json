@@ -1,0 +1,13 @@
+{
+  "name": "base64Codec",
+  "type": "util",
+  "description": "Кодирование UTF-8 текста и бинарных данных в base64 для GitHub Contents и Blobs API",
+  "imports": [],
+  "methods": [
+    { "name": "encodeText", "signature": "encodeText(text: string) => string" },
+    { "name": "decodeText", "signature": "decodeText(base64: string) => string" },
+    { "name": "encodeBytes", "signature": "encodeBytes(bytes: Uint8Array) => string" },
+    { "name": "base64Size", "signature": "base64Size(base64: string) => number" }
+  ],
+  "props": []
+}
