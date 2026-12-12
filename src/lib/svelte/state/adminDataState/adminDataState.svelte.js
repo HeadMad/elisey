@@ -143,10 +143,9 @@ export default function createAdminDataState() {
 			const parsed = parseJson(record.text);
 			return parsed.ok ? summarize(parsed.value) : 'невалидный JSON';
 		},
-		markSaved(commit) {
+		markSaved() {
 			for (const record of Object.values(records)) {
 				record.original = record.text;
-				record.sha = commit?.sha ?? record.sha;
 			}
 			status = 'ready';
 		}

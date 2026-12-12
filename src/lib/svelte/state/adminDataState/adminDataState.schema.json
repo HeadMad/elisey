@@ -21,6 +21,6 @@
     { "name": "revertAll", "signature": "revertAll() => void" },
     { "name": "pendingFiles", "signature": "pendingFiles() => Array<{ path, text }>", "description": "Только валидные изменённые файлы" },
     { "name": "summary", "signature": "summary(key: string) => string" },
-    { "name": "markSaved", "signature": "markSaved(commit: { sha: string }) => void" }
+    { "name": "markSaved", "signature": "markSaved() => void", "description": "Считает текущий текст сохранённым" }
   ]
 }

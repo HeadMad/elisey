@@ -40,7 +40,7 @@
 			];
 			const commit = await client.commitFiles({ files, message });
 			commitSha = commit.sha;
-			adminDataState.markSaved(commit);
+			adminDataState.markSaved();
 			adminMediaState.clear();
 			adminMediaState.clearDeletes();
 			state = 'done';
