@@ -1,0 +1,13 @@
+{
+  "name": "WidgetAdminShell",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Каркас админки: шапка с репозиторием, выход и шлюз входа по токену",
+  "imports": [
+    "src/lib/svelte/state/adminAuthState",
+    "src/lib/svelte/features/FeatureAdminLogin",
+    "src/lib/svelte/ui/UiBadge",
+    "src/lib/svelte/ui/UiButton"
+  ],
+  "props": [{ "name": "children", "type": "snippet", "required": false }]
+}

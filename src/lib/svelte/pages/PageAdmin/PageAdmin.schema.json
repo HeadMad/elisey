@@ -1,0 +1,11 @@
+{
+  "name": "PageAdmin",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Экран админки: каркас с авторизацией и рабочая область редактирования данных",
+  "imports": [
+    "src/lib/svelte/widgets/WidgetAdminShell",
+    "src/lib/svelte/widgets/WidgetAdminWorkspace"
+  ],
+  "props": []
+}

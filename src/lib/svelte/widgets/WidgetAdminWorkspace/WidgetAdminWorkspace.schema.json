@@ -1,0 +1,20 @@
+{
+  "name": "WidgetAdminWorkspace",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Рабочая область: вкладки по JSON-файлам, библиотека медиа и панель публикации",
+  "imports": [
+    "src/lib/js/adminFiles",
+    "src/lib/svelte/state/adminAuthState",
+    "src/lib/svelte/state/adminDataState",
+    "src/lib/svelte/features/FeatureAdminPublish",
+    "src/lib/svelte/features/FeatureJsonEditor",
+    "src/lib/svelte/features/FeatureMediaLibrary",
+    "src/lib/svelte/features/FeatureMediaUploader",
+    "src/lib/svelte/ui/UiAlert",
+    "src/lib/svelte/ui/UiButton",
+    "src/lib/svelte/ui/UiPillAction",
+    "src/lib/svelte/ui/UiSpinner"
+  ],
+  "props": []
+}

@@ -26,6 +26,8 @@
 				initials={profileState.initials}
 				caption={profile.club}
 				tone="night"
+				src={profile.photo ?? ''}
+				alt={profile.displayName}
 			/>
 
 			<div class="board__text">
