@@ -1,0 +1,16 @@
+{
+  "name": "FeatureProfileEditor",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Редактор профиля: антропометрия и амплуа в модальном окне с валидацией",
+  "imports": [
+    "src/lib/js/playerSeed",
+    "src/lib/svelte/state/profileState",
+    "src/lib/svelte/ui/UiButton",
+    "src/lib/svelte/ui/UiField",
+    "src/lib/svelte/ui/UiModal",
+    "src/lib/svelte/ui/UiSelect",
+    "src/lib/svelte/ui/UiPillAction"
+  ],
+  "props": []
+}

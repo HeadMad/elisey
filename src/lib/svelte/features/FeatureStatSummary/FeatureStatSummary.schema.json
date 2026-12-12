@@ -1,0 +1,16 @@
+{
+  "name": "FeatureStatSummary",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Сводка сезона: очки в атаке, блок, эйсы, эффективность и процент побед",
+  "imports": [
+    "src/lib/js/formatMeasure",
+    "src/lib/js/volleyballStats",
+    "src/lib/svelte/state/scheduleState",
+    "src/lib/svelte/ui/UiCard",
+    "src/lib/svelte/ui/UiBadge",
+    "src/lib/svelte/ui/UiProgressBar",
+    "src/lib/svelte/ui/UiStatTile"
+  ],
+  "props": []
+}

@@ -1,0 +1,12 @@
+{
+  "name": "FeatureNewsFeed",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Лента новостей с фильтром по тегу и заглушкой пустого результата",
+  "imports": [
+    "src/lib/svelte/state/mediaState",
+    "src/lib/svelte/ui/UiBadge",
+    "src/lib/svelte/ui/UiPillAction"
+  ],
+  "props": []
+}

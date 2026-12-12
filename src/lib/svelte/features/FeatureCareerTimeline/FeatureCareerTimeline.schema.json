@@ -1,0 +1,14 @@
+{
+  "name": "FeatureCareerTimeline",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Лента вех карьеры: раскрытие описания, добавление и удаление записей",
+  "imports": [
+    "src/lib/svelte/state/careerState",
+    "src/lib/svelte/ui/UiButton",
+    "src/lib/svelte/ui/UiField",
+    "src/lib/svelte/ui/UiModal",
+    "src/lib/svelte/ui/UiPillAction"
+  ],
+  "props": []
+}

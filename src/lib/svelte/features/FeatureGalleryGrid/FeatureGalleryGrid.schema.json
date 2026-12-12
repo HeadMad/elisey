@@ -1,0 +1,12 @@
+{
+  "name": "FeatureGalleryGrid",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Сетка кадров галереи с лайками и общим счётчиком",
+  "imports": [
+    "src/lib/js/formatMeasure",
+    "src/lib/svelte/state/mediaState",
+    "src/lib/svelte/ui/UiMediaTile"
+  ],
+  "props": []
+}

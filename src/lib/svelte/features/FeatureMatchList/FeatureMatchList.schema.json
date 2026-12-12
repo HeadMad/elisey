@@ -1,0 +1,14 @@
+{
+  "name": "FeatureMatchList",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Календарь матчей по турнирам: счёт по партиям, результат и быстрые отметки",
+  "imports": [
+    "src/lib/js/formatMeasure",
+    "src/lib/js/volleyballStats",
+    "src/lib/svelte/state/scheduleState",
+    "src/lib/svelte/ui/UiBadge",
+    "src/lib/svelte/ui/UiButton"
+  ],
+  "props": []
+}

@@ -1,0 +1,12 @@
+{
+  "name": "FeatureClubHistory",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Таблица клубной истории с сортировкой по периоду и номером в команде",
+  "imports": [
+    "src/lib/js/formatMeasure",
+    "src/lib/svelte/state/careerState",
+    "src/lib/svelte/ui/UiBadge"
+  ],
+  "props": []
+}
