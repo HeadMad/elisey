@@ -1,0 +1,10 @@
+{
+  "name": "mediaSeed",
+  "type": "data",
+  "description": "Лента новостей и кадры галереи для медийного блока профиля",
+  "imports": [],
+  "props": [
+    { "name": "NEWS_FEED", "type": "object[]", "required": true, "description": "id, title, tag, tone" },
+    { "name": "GALLERY_ITEMS", "type": "object[]", "required": true, "description": "id, caption, tone, duration, likes" }
+  ]
+}

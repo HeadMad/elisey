@@ -1,0 +1,10 @@
+{
+  "name": "uniqueId",
+  "type": "util",
+  "description": "Генератор коротких уникальных идентификаторов для сущностей профиля",
+  "imports": [],
+  "methods": [
+    { "name": "createId", "signature": "createId(prefix?: string) => string", "returns": "string" }
+  ],
+  "props": []
+}

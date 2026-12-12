@@ -1,0 +1,16 @@
+{
+  "name": "formatMeasure",
+  "type": "util",
+  "description": "Приведение чисел, дат и счётов к строкам интерфейса в локали ru-RU",
+  "imports": [],
+  "methods": [
+    { "name": "formatNumber", "signature": "formatNumber(value: number, digits?: number) => string" },
+    { "name": "formatPercent", "signature": "formatPercent(ratio: number, digits?: number) => string" },
+    { "name": "formatMeasure", "signature": "formatMeasure(value: number, unit?: string, digits?: number) => string" },
+    { "name": "formatPeriod", "signature": "formatPeriod(from: number|string, to?: number|string|null) => string" },
+    { "name": "formatDateLabel", "signature": "formatDateLabel(isoDate: string) => string" },
+    { "name": "formatSetScore", "signature": "formatSetScore(pair: [number, number]) => string" },
+    { "name": "formatScoreLine", "signature": "formatScoreLine(sets: Array<[number, number]>) => string" }
+  ],
+  "props": []
+}

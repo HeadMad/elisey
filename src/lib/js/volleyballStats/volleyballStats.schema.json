@@ -1,0 +1,23 @@
+{
+  "name": "volleyballStats",
+  "type": "util",
+  "description": "Доменные расчёты по матчам: партии, победы, процент выигрыша и результативность",
+  "imports": [],
+  "methods": [
+    { "name": "isPlayed", "signature": "isPlayed(match: Match) => boolean" },
+    { "name": "countSets", "signature": "countSets(match: Match) => { won: number, lost: number }" },
+    { "name": "matchScore", "signature": "matchScore(match: Match) => { won: number, lost: number }|null" },
+    { "name": "matchResult", "signature": "matchResult(match: Match) => 'win'|'loss'|'planned'" },
+    { "name": "summarizeMatches", "signature": "summarizeMatches(matches?: Match[]) => { played, planned, wins, losses, setsWon, setsLost, winRate, setRatio }" },
+    { "name": "pointsPerMatch", "signature": "pointsPerMatch(points: number, matches: number) => number" },
+    { "name": "attackEfficiency", "signature": "attackEfficiency(points: number, errors: number, attempts: number) => number" },
+    { "name": "ratioOf", "signature": "ratioOf(value: number, max: number) => number" }
+  ],
+  "props": [
+    {
+      "name": "Match",
+      "type": "object",
+      "description": "id, tournament, date (ISO), time, opponent, city, sets: Array<[number, number]>"
+    }
+  ]
+}

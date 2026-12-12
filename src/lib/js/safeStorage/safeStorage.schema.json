@@ -1,0 +1,16 @@
+{
+  "name": "safeStorage",
+  "type": "util",
+  "description": "Namespaced JSON-хранилище поверх localStorage с безопасным фолбэком в память",
+  "imports": [],
+  "methods": [
+    { "name": "createSafeStorage", "signature": "createSafeStorage({ namespace?: string, version?: number, driver?: Storage|null }) => SafeStorage", "returns": "SafeStorage" }
+  ],
+  "props": [
+    { "name": "available", "type": "boolean", "required": true, "description": "Доступен ли реальный Web Storage" },
+    { "name": "keyOf", "type": "function", "signature": "(key: string) => string" },
+    { "name": "read", "type": "function", "signature": "(key: string, fallback?: any) => any" },
+    { "name": "write", "type": "function", "signature": "(key: string, value: any) => boolean" },
+    { "name": "remove", "type": "function", "signature": "(key: string) => boolean" }
+  ]
+}
