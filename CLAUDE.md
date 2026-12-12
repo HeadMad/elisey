@@ -24,14 +24,21 @@
 - Данные только в `localStorage` через слой `state`; сетевых вызовов не добавлять.
 - Стили — в `<style>` модуля; в `app.css` живут только токены и темы.
 
-## 4. Деплой
+## 4. Данные и админка
+
+- Контент живёт в `src/lib/data/*.json`; модули `js/*Seed` только реэкспортируют поля.
+- `/admin/` — клиентская админка на PAT (localStorage + cookie), коммитит через GitHub API.
+- Медиа: `static/media/`; HEIC пережимается в WebP в CI (`scripts/media-normalize.js`).
+- Новые редактируемые файлы добавляются в `js/adminFiles/DATA_FILES` и получают запись в схеме.
+
+## 5. Деплой
 
 - Продакшен: GitHub Pages, домен `elisey.headmad.ru`, workflow `.github/workflows/deploy.yml`.
 - Сайт живёт в корне домена: `paths.base = ''`. Другой base — только через `BASE_PATH`.
 - `static/CNAME` и `static/.nojekyll` не удалять: без них кастомный домен и ассеты ломаются.
 - Подробности и откат — `docs/DEPLOY.md`.
 
-## 5. Завершение задачи
+## 6. Завершение задачи
 
 - `npm run ai:sync && npm run check | tail -n 20`.
 - Проверить `git status`: `.env` не в индексе.

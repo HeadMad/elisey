@@ -9,14 +9,18 @@ Pages-артефакт. Ветки `gh-pages` нет и не нужно — ис
 `workflow_dispatch`):
 
 1. `npm ci` по зафиксированному `package-lock.json`.
-2. `npm run ai:sync` — структура модулей проверяется до сборки: модуль без `index.js` или схемы
+2. `Install HEIF tooling` + `Normalize media` — `HEIC`/`HEIF` из админки пережимаются в WebP,
+   ссылки в `src/lib/data/*.json` переписываются, результат коммитится ботом. Пуш этим токеном
+   не перезапускает workflow, поэтому рекурсии нет. Подробности — `docs/ADMIN.md`.
+3. `npm run ai:sync` — структура модулей проверяется до сборки: модуль без `index.js` или схемы
    роняет деплой так же, как локальный запуск.
-3. `npm run check` — типы и разметка, порог 0 ошибок и 0 предупреждений.
-4. `npm run build` с `BASE_PATH` из `env` workflow.
-5. `configure-pages` + `upload-pages-artifact` — папка `build/` уходит артефактом.
-6. `deploy-pages` публикует артефакт в environment `github-pages`.
+4. `npm run check` — типы и разметка, порог 0 ошибок и 0 предупреждений.
+5. `npm run build` с `BASE_PATH` из `env` workflow.
+6. `configure-pages` + `upload-pages-artifact` — папка `build/` уходит артефактом.
+7. `deploy-pages` публикует артефакт в environment `github-pages`.
 
-Права задания минимальны: `contents: read`, `pages: write`, `id-token: write`. Группа
+Права выдаются по джобам: сборке — `contents: write` (коммит нормализованного медиа) плюс
+`pages: write` и `id-token: write`, деплою — только `pages: write` и `id-token: write`. Группа
 `concurrency: pages` с `cancel-in-progress` не даёт двум пушам подряд бороться за один сайт.
 
 ## Домен

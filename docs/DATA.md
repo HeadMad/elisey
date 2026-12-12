@@ -2,21 +2,43 @@
 
 ## Модель
 
-Бэкенда нет. Источник истины — сиды из `src/lib/js/*Seed`, поверх которых стор читает
-пользовательские правки из `localStorage`. Первое чтение с пустым хранилищем даёт ровно то,
-что описано в сиде.
+Бэкенда нет. Источник истины — JSON-файлы в `src/lib/data/`, которые импортируются на этапе
+сборки и попадают в пререндеренный HTML. Правка JSON = правка контента сайта.
 
-| Сущность  | Сид                         | Ключ хранилища       | Поля                                                       |
+```
+src/lib/data/profile.json   →  js/playerSeed   →  state/profileState   →  ui/… → widgets/…
+src/lib/data/career.json    →  js/careerSeed   →  state/careerState
+src/lib/data/schedule.json  →  js/matchSeed    →  state/scheduleState
+src/lib/data/media.json     →  js/mediaSeed    →  state/mediaState
+```
+
+Модули `js` ничего не решают: они реэкспортируют поля JSON под прежними именами
+(`PLAYER_PROFILE`, `CAREER_MILESTONES`, `MATCH_SCHEDULE`, `GALLERY_ITEMS`), поэтому слои выше
+о формате файлов не знают. Изменение структуры JSON требует правки только соответствующего
+`*Seed`-модуля и его схемы.
+
+Админка (`/admin/`) редактирует эти же файлы через GitHub API и коммитит их в `main`; см.
+`docs/ADMIN.md`.
+
+В браузере стор по-прежнему хранит пользовательские правки (профиль, счёт матчей, лайки) — это
+локальный слой поверх данных из репозитория.
+
+| Сущность  | Источник JSON               | Ключ хранилища       | Поля                                                       |
 | --------- | --------------------------- | -------------------- | ---------------------------------------------------------- |
-| Профиль   | `playerSeed/PLAYER_PROFILE` | `profile`            | displayName, position, number, height, weight, spike, block, city, bio |
-| Вехи      | `careerSeed/CAREER_MILESTONES` | `career.milestones` | id, code, year, title, summary                            |
-| Клубы     | `careerSeed/CLUB_HISTORY`   | `career.clubs`       | id, club, city, from, to \| null, number                    |
-| Матчи     | `matchSeed/MATCH_SCHEDULE`  | `schedule.matches`   | id, tournament, date, time, opponent, city, sets[][]        |
-| Галерея   | `mediaSeed/GALLERY_ITEMS`   | `media.gallery`      | id, caption, tone, duration, likes                          |
+| Профиль   | `data/profile.json#player`  | `profile`            | displayName, position, number, height, weight, spike, block, city, bio, photo |
+| Вехи      | `data/career.json#milestones` | `career.milestones` | id, code, year, title, summary                            |
+| Клубы     | `data/career.json#clubs`    | `career.clubs`       | id, club, city, from, to \| null, number                    |
+| Матчи     | `data/schedule.json#matches` | `schedule.matches`  | id, tournament, date, time, opponent, city, sets[][]        |
+| Галерея   | `data/media.json#gallery`   | `media.gallery`      | id, caption, tone, duration, likes, src                     |
 | Лайки     | —                           | `media.liked`        | string[] id кадров                                          |
 | Тема      | —                           | `theme`              | `light` \| `dark`                                           |
+| Сессия админки | —                      | `admin.session` (namespace `elisey-admin`) | token, owner, repo, branch, user      |
 
-Новости (`NEWS_FEED`) и агрегаты сезона (`SEASON_AGGREGATE`) только для чтения — не персистятся.
+Новости (`data/media.json#news`) и агрегаты сезона (`data/schedule.json#aggregate`) только для
+чтения — не персистятся.
+
+Поле `photo` в профиле и `src` в кадре галереи — путь вида `/media/file.webp`. Пустая строка
+означает заглушку (силуэт или тонированный прямоугольник).
 
 ## Схема хранения и версия
 

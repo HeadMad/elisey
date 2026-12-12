@@ -1,26 +1,24 @@
 # AI State
 
 ## Сделано (последняя задача)
-- Деплой на GitHub Pages: `.github/workflows/deploy.yml` (`build` → `deploy-pages`), права
-  `contents: read` / `pages: write` / `id-token: write`, `concurrency: pages` без параллельных гонок.
-- В CI перед сборкой вызывается `npm run ai:sync`: модуль без barrel/схемы роняет деплой.
-- Домен `elisey.headmad.ru` подключён и отвечает 200 по HTTPS; `static/CNAME` + `static/.nojekyll`
-  в сборке, Pages включён через API с `build_type: workflow`, `https_enforced: true`.
-- Подводный камень: `PUT /pages` с `build_type`/`https_enforced` сразу после создания отдаёт
-  404 «certificate does not exist yet» — сначала только `cname`, флаг HTTPS позже, когда сертификат выпущен.
-- Подводный камень: `paths.base` обязателен для будущего предпросмотра на `headmad.github.io/elisey`;
-  сейчас base пустой, потому что домен обслуживает корень.
+- Контент в `src/lib/data/*.json`; `js/*Seed` реэкспортируют поля, публичный API слоёв не менялся.
+- Админка `/admin/`: вход по PAT (localStorage → sessionStorage → cookie), JSON-редактор, загрузка
+  медиа и публикация одним атомарным коммитом через Git Data API (blob → tree → commit → ref).
+- CI пережимает HEIC/HEIF в WebP (`heif-convert` → `sharp`, фолбэк ImageMagick), правит ссылки
+  в JSON и коммитит ботом; пуш этим токеном не перезапускает workflow — рекурсии нет.
+- Грабли: `git checkout` не откатывает незакоммиченный `media.json` — тестовые записи убирались вручную.
+- Грабли: `heif-convert` может отсутствовать — декодер выбирается цепочкой `heif-convert → magick → convert`.
 
 ## Изменённые файлы
-- `.github/workflows/deploy.yml`
-- `static/CNAME`, `static/.nojekyll`
-- `svelte.config.js` (`paths.base` из `BASE_PATH`)
-- `docs/DEPLOY.md`, `CLAUDE.md`, `README.md`
+- `src/lib/data/*.json`, `js/{adminFiles,githubApi,base64Codec,cookieJar,jsonText,mediaCatalog,mediaKind,assetUrl}`
+- `state/{adminAuthState,adminDataState,adminMediaState}`, `ui/{UiAlert,UiSpinner,UiDropzone}` + `oninput`/`monospace`
+- `features/{FeatureAdminLogin,FeatureJsonEditor,FeatureMediaUploader,FeatureAdminPublish,FeatureMediaLibrary}`
+- `widgets/{WidgetAdminShell,WidgetAdminWorkspace}`, `pages/PageAdmin`, `routes/admin`, `static/robots.txt`
+- `scripts/media-normalize.js`, `.github/workflows/deploy.yml`, `docs/ADMIN.md`
 
 ## Проверка
-- `npm run ai:sync`: 42 модуля валидны; `npm run check`: 0 errors, 0 warnings; `npm run build`: ок
-- Actions run 48942620104: Build + Deploy — success
-- `https://elisey.headmad.ru/` → 200, `/_app/immutable/…` → 200, `/favicon.svg` → 200, `/nope/` → 404
+- `ai:sync` 65 модулей; `check` 0/0; `build` ок; `/admin` с `noindex`, `robots.txt` закрывает `/admin/`
+- HEIC проверен локально: `probe.heic` → `probe.webp` (−74 %), ссылка в JSON переписана
 
 ## Следующий шаг
-- Добавить `node --test` для `volleyballStats` и `formatMeasure` (см. `docs/TESTING.md`).
+- Войти в `/admin/` реальным PAT и опубликовать тестовую правку профиля.
