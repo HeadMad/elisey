@@ -1,4 +1,4 @@
-<!-- Каркас админки: шапка с репозиторием, выход и шлюз входа по токену -->
+<!-- Каркас админки: шапка с репозиторием, выход и шлюз входа по секретному коду -->
 <script>
 	import { onMount } from 'svelte';
 	import { adminAuthState } from '$lib/svelte/state/adminAuthState/index.js';
@@ -23,7 +23,7 @@
 					{#if adminAuthState.isAuthenticated}
 						{adminAuthState.owner}/{adminAuthState.repo} · {adminAuthState.branch}
 					{:else}
-						Доступ по токену
+						Вход
 					{/if}
 				</h1>
 			</div>

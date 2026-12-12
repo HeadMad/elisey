@@ -1,4 +1,4 @@
-<!-- Вход в админку: одно поле с PAT, свитчер запоминания и кнопка входа -->
+<!-- Вход в админку: одно поле секретного кода, свитчер запоминания и кнопка входа -->
 <script>
 	import { REPOSITORY } from '$lib/js/adminFiles/index.js';
 	import { adminAuthState } from '$lib/svelte/state/adminAuthState/index.js';
@@ -9,119 +9,68 @@
 	import UiSpinner from '$lib/svelte/ui/UiSpinner/index.js';
 	import UiToggle from '$lib/svelte/ui/UiToggle/index.js';
 
-	let token = $state(adminAuthState.token);
-	// По умолчанию не запоминаем: токен живёт до закрытия вкладки.
+	let code = $state('');
+	// По умолчанию не запоминаем: сессия живёт до закрытия вкладки.
 	let remember = $state(false);
+	let rejected = $state(false);
 
 	const isLoading = $derived(adminAuthState.status === 'loading');
-	const canSubmit = $derived(token.trim().length > 0 && !isLoading);
+	const canSubmit = $derived(code.trim().length > 0 && !isLoading);
 
 	async function submit(event) {
 		event?.preventDefault?.();
 		if (!canSubmit) return;
-		await adminAuthState.signIn({
-			token,
+		rejected = false;
+		const ok = await adminAuthState.signIn({
+			token: code.trim(),
 			owner: adminAuthState.owner || REPOSITORY.owner,
 			repo: adminAuthState.repo || REPOSITORY.repo,
 			branch: adminAuthState.branch || REPOSITORY.branch,
 			remember
 		});
+		if (!ok) {
+			// Причина остаётся в консоли: форма не пересказывает внутренности доступа.
+			console.warn('admin sign-in failed:', adminAuthState.error);
+			rejected = true;
+		}
 	}
 </script>
 
 <UiCard padding="lg" tone="surface" elevated>
-	<div class="login">
-		<div class="login__intro">
-			<p class="login__eyebrow">Панель управления</p>
-			<h1 class="login__title">Вход по токену</h1>
-			<p class="login__text">
-				Вставьте fine-grained PAT с правами <strong>Contents: Read and write</strong> и
-				<strong>Actions: Read and write</strong> только на этот репозиторий. Токен уходит напрямую
-				в <code>api.github.com</code> и нигде не сохраняется на сервере.
-			</p>
-		</div>
+	<form class="login" onsubmit={submit}>
+		<UiField
+			label="Секретный код администратора"
+			type="password"
+			bind:value={code}
+			placeholder="Код"
+		/>
 
-		<form class="login__form" onsubmit={submit}>
-			<UiField
-				label="Personal access token"
-				type="password"
-				bind:value={token}
-				placeholder="github_pat_…"
-				hint={`Репозиторий: ${adminAuthState.owner || REPOSITORY.owner}/${adminAuthState.repo || REPOSITORY.repo}, ветка ${adminAuthState.branch || REPOSITORY.branch}.`}
-			/>
+		<UiToggle bind:checked={remember} label="Запомнить на этом устройстве" />
 
-			<UiToggle
-				bind:checked={remember}
-				label="Запомнить на устройстве"
-				hint={remember ? 'Токен останется в браузере после закрытия' : 'Токен живёт до закрытия вкладки'}
-			/>
+		{#if rejected}
+			<UiAlert tone="danger">Код не подошёл. Попробуйте ещё раз.</UiAlert>
+		{/if}
 
-			{#if adminAuthState.error}
-				<UiAlert tone="danger" title="Не удалось войти">{adminAuthState.error}</UiAlert>
+		<div class="login__actions">
+			{#if isLoading}
+				<UiSpinner label="Проверяем" />
+			{:else}
+				<UiButton variant="accent" size="lg" type="submit" fullWidth disabled={!canSubmit}>
+					Войти
+				</UiButton>
 			{/if}
-
-			<div class="login__actions">
-				{#if isLoading}
-					<UiSpinner label="Проверяем токен" />
-				{:else}
-					<UiButton variant="accent" size="lg" type="submit" fullWidth disabled={!canSubmit}>
-						Войти в панель
-					</UiButton>
-				{/if}
-			</div>
-		</form>
-	</div>
+		</div>
+	</form>
 </UiCard>
 
 <style>
 	.login {
 		display: flex;
 		flex-direction: column;
-		gap: var(--sp-6);
-		max-width: 30rem;
-		margin: 0 auto;
-	}
-
-	.login__intro {
-		display: flex;
-		flex-direction: column;
-		gap: var(--sp-2);
-	}
-
-	.login__eyebrow {
-		font-size: var(--fs-micro);
-		font-weight: 600;
-		letter-spacing: var(--tracking-wide);
-		text-transform: uppercase;
-		color: var(--c-muted);
-	}
-
-	.login__title {
-		font-family: var(--font-display);
-		font-size: var(--fs-xl);
-		font-weight: 700;
-		text-transform: uppercase;
-		color: var(--c-accent);
-		line-height: 1.05;
-	}
-
-	.login__text {
-		font-size: var(--fs-sm);
-		color: var(--c-ink-soft);
-	}
-
-	.login__text code {
-		font-family: ui-monospace, Menlo, monospace;
-		font-size: var(--fs-xs);
-		background: var(--c-surface-alt);
-		padding: 1px var(--sp-1);
-		border-radius: var(--r-xs);
-	}
-
-	.login__form {
-		display: flex;
-		flex-direction: column;
 		gap: var(--sp-4);
+		width: 100%;
+		max-width: 24rem;
+		margin: 0 auto;
 	}
 
 	.login__actions {
